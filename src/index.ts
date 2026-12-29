@@ -1,5 +1,4 @@
-import Ajv, { type ValidateFunction } from 'ajv'
-import { mapObj } from "@waves/waves-transactions/dist/generic";
+import Ajv, { type ValidateFunction } from 'ajv';
 import { TRANSACTION_TYPE } from '@waves/ts-types';
 import schemas from './schemas';
 
@@ -8,9 +7,16 @@ const ajv = new Ajv({
     allowUnionTypes: true,
 });
 
-export const validators = mapObj(schemas, (schema: any) => ajv.compile(schema));
+export const validators = Object.fromEntries(
+    Object.entries(schemas).map(([name, schema]) => [name, ajv.compile(schema)])
+) as Record<keyof typeof schemas, ValidateFunction>;
 
-export const schemaTypeMap: { [i: number]: { schema: any, paramsSchema: any, validator: ValidateFunction, paramsValidator: ValidateFunction } } = {
+export const schemaTypeMap: Record<number, {
+    schema: any;
+    paramsSchema: any;
+    validator: ValidateFunction;
+    paramsValidator: ValidateFunction;
+}> = {
     [TRANSACTION_TYPE.ISSUE]: {
         schema: schemas.IIssueTransaction,
         paramsSchema: schemas.IIssueParams,

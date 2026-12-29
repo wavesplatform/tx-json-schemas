@@ -6,6 +6,10 @@
         "generationPeriodStart": {
           "type": "number"
         },
+        "senderBound": {
+          "description": "Include the sender public key in the BLS commitment. Set to false before feature 27 activates. Defaults to true.",
+          "type": "boolean"
+        },
         "endorserPublicKey": {
           "type": "string"
         },
