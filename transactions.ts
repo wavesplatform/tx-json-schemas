@@ -1,3 +1,4 @@
+import type { TTx } from '@waves/waves-transactions';
 import type {
     AliasTransaction,
     BurnTransaction,
@@ -21,6 +22,7 @@ import type {
 } from '@waves/ts-types';
 
 // Backward-compatible aliases for schema generation.
+export type { INodeRequestOptions } from '@waves/node-api-js/cjs/nodeInteraction';
 export type IAliasTransaction<LONG = string | number> = AliasTransaction<LONG>;
 export type IIssueTransaction<LONG = string | number> = IssueTransaction<LONG>;
 export type ITransferTransaction<LONG = string | number> = TransferTransaction<LONG>;
@@ -40,3 +42,5 @@ export type IOrder<LONG = string | number> = ExchangeTransactionOrder<LONG>;
 export type IInvokeScriptPayment<LONG = string | number> = InvokeScriptPayment<LONG>;
 export type IInvokeScriptCall<LONG = string | number> = InvokeScriptCall<LONG>;
 export type ICommitToGenerationTransaction<LONG = string | number> = CommitToGenerationTransaction<LONG>;
+
+export type TTxOrTxArray = TTx | TTx[];
